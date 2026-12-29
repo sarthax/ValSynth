@@ -1,0 +1,172 @@
+ValSynth 0.25.0 - crafting addon for Ashita v4 (written for the Valhalla server)
+===============================================================================
+
+Recipe lookup, repeat crafting while you watch, chain synths, odds, skill-up
+planning and per-recipe statistics.
+
+IMPORTANT: use it only while you are at the keyboard watching. Unattended
+crafting is not allowed.
+
+
+1. INSTALL
+----------
+1. The game can stay open.
+2. Unzip this file, then copy its addons\valsynth folder into the "addons"
+   folder of your Ashita v4 folder. You should end up with:
+       <Ashita>\addons\valsynth\valsynth.lua
+3. In game, type:
+       /addon load valsynth
+4. Type /vs to show or hide the window.
+
+To load it every time, add the line  /addon load valsynth  to your Ashita
+startup script (in <Ashita>\scripts, usually default.txt).
+
+UPDATING: type /addon unload valsynth, copy the new addons\valsynth folder over
+the old one, then load it again. If you edited
+addons\valsynth\data\overrides.txt, save a copy first: copying replaces it.
+Your settings and statistics are kept in <Ashita>\config\addons\valsynth and
+are not touched.
+
+
+2. BEFORE YOUR FIRST AUTOMATIC CRAFT
+------------------------------------
+Start ONE synth yourself from the game menu. ValSynth compares the check byte
+it would have sent with the one your client sent, and refuses to craft if they
+differ. /vs check shows the result.
+
+If item icons do not show, open the window, then type /vs icons and note what
+it says.
+
+
+3. CRAFTING
+-----------
+1. Stand where you want to craft, with crystals and materials in your
+   inventory.
+2. Type /vs and open the Recipes tab.
+3. Search by name (NQ and HQ results are all shown) and click a row.
+4. Set Count and press Craft. To stop, press Stop on the line above the tabs,
+   or type /vs stop.
+
+Under the list: materials and results on the left; the count, buttons and the
+Timing and Gear sections (click to open) on the right. "make" beside a crafted
+ingredient jumps to its recipe.
+
+Queue: press "Add to queue" on each recipe you want, then open the Queue tab
+for one combined shopping list and "Start queue". The queue is emptied when you
+unload the addon.
+
+A sound plays when crafting finishes or stops by itself (Options tab to turn it
+off). The window remembers your filters, tab and picked recipe.
+
+Or by command:
+    /vs craft <item name> [count]
+    /vs last [count]              repeat your last synth
+    /vs stop
+
+Crafting stops by itself when the count is reached, you move, change zones,
+get a tell or a GM message, your inventory is full, materials run out, the
+server refuses a synth, or no result arrives.
+
+
+4. CHAIN SYNTHS (make the parts, then the item)
+-----------------------------------------------
+1. On the Recipes tab, pick the final item and press "Set as chain".
+2. Open the Chain tab.
+3. Set "Times to make it" and press "Start chain", just below it.
+The button only appears if you carry enough for at least one. The shopping
+list on that tab shows what is missing.
+
+By command:  /vs chain <item name> [count]
+
+
+5. CRYSTAL CLUSTERS
+-------------------
+Options tab: tick "Use clusters when the crystals run out (1 cluster = 12)".
+Carry clusters instead of stacks of crystals; one is opened when the loose
+crystals are gone. Keep two inventory slots free.
+
+
+6. THE OTHER TABS
+-----------------
+Skill-up   next rank test item, a level guide, and recipes worth making now
+Queue      recipes lined up to craft one after another
+Profit     what you can craft to make money, and the cheapest skill-ups;
+           see section 7.
+Odds       chance of NQ / HQ1 / HQ2 / HQ3 / break with your gear, food, day,
+           moon and facing
+Calendar   coming days and moon phases for planning
+Stats      this session, all time and past sessions, with estimated gil
+Options    stop conditions, HQ crystals, rings, skill gear, food, delay,
+           and waiting for a day, moon phase or facing direction
+
+
+7. MAKING MONEY, AND BUYING AND SELLING
+---------------------------------------
+Finding something to craft:
+1. On the Profit tab, leave "Show" on Money makers. Narrow it by craft, AH
+   category or a name search if you like.
+2. Press "Scan the auction house". It only reads. It counts what is listed,
+   then gets the sale history of scarce items and their materials (this needs
+   the AuctionHistoryBridge plugin that Auctioneer uses). If it says there is
+   more to check, scan again.
+3. The list shows recipes that earn gil: what they make is scarce (at most the
+   number listed you set) or sells fast (at least the sales a week you set), and
+   has sold for more than it costs, or an NPC pays that much. The line under the
+   list says why the others were left out; if some still need sale history,
+   scan again.
+
+The server says how many are listed, not the asking price; prices come from
+recent sales. The "search server" box is filled in for you (from how the game
+was started, else Valhalla's address); change it only for another server. The scan is new and has not yet been tried
+on the live server.
+
+Buying and selling:
+1. Open the auction house menu and stay by it.
+2. On the Profit tab, pick a recipe. Press "Buy on AH" under an ingredient or
+   "Sell on AH" under a result. The auction house window opens.
+3. Buying: set how many, the first bid and the highest price for each.
+   Selling: set how many and the price of each.
+4. Press Review, read the total, then press Confirm. Stop, or /vs stop, ends
+   the batch; so does moving.
+
+You pay what you bid, even if the item was listed for less. Listing fees are
+not returned. Only 7 items can be listed at once.
+
+"No reply from the server": try closing the auction menu, which can bring the
+answer; a late purchase or listing is still counted. Otherwise check your
+inventory or sales status, then press Clear before starting again.
+
+NEW IN THIS VERSION AND NOT YET TRIED ON THE LIVE SERVER: start by buying one
+cheap single item.
+
+
+8. OPTIONAL SETTINGS WORTH KNOWING
+----------------------------------
+/vs day any|hq|safe|<day name>       wait for a day
+/vs moon any|hq|safe [percent]       wait for a moon phase
+/vs face any|best|<n,ne,e,se,s,sw,w,nw>
+/vs rings on|off                     wear anti-HQ guild rings while crafting
+/vs rings restore on|off             put your own gear back afterwards
+/vs gear on|off                      wear your best crafting skill gear
+/vs price <item name> <gil>          your own price for an item; 0 removes it
+/vs reload                           reload the recipe files
+
+Materials in Satchel, Sack or Case can be fetched with the "Fetch ... with
+Bellhop" button if you have the Bellhop plugin loaded (not included).
+
+
+9. CUSTOM AND MISSING RECIPES
+-----------------------------
+Craft an unlisted combination once from the game menu and ValSynth learns it
+when it succeeds. You can also put corrections in
+addons\valsynth\data\overrides.txt (the format is explained in the file), then
+type /vs reload.
+
+
+10. LIMITS
+----------
+* Recipes and odds come from the DSP server code and Valhalla's public
+  database. Success, HQ and skill-up figures are estimates and may differ on
+  the live server.
+* Synths are at least 11 seconds apart, because the server refuses faster ones.
+* HQ cannot be undone: check the ring options before using rare materials.

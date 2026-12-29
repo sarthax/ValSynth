@@ -1,0 +1,34 @@
+ValSynth - for developers
+=========================
+
+Read first: HOW-TO-USE.txt (install and use) and README.md (how each part
+behaves, recipe data, limits).
+
+LAYOUT
+  addons\valsynth\valsynth.lua   entry point: events, commands, wiring
+  addons\valsynth\lib\           one module per concern; ui*.lua draw the tabs
+  addons\valsynth\data\          recipes and prices (generated) and overrides.txt
+  tests\                         offline tests against a fake game
+  tools\                         scripts that generate the data files
+
+TESTS (from the folder holding this file; Python 3)
+  py -3 -m pip install lupa
+  py -3 tests\run.py
+They do not prove it works in the game client.
+
+REBUILDING DATA (needs a DarkStar/DSP server source tree)
+  py -3 tools\build_recipes.py <dsp>\sql\synth_recipes.sql
+  py -3 tools\build_prices.py <dsp>
+  py -3 tools\build_search_key.py <dsp>
+  tools\fetch_valhalla.py and tools\make_guide.py: see the top of each file.
+
+NOT YET CONFIRMED IN GAME
+  Auction house selling, the auction house category scan, and reading the
+  server address from the game's start command.
+
+NOTES
+  - The addon sends game packets (synths, auction bids and listings) and asks
+    the search server for stock counts. Check your server's rules, and use it
+    only while you are watching.
+  - lib\searchkey.lua and the generated data come from the DarkStar server
+    source, which is GPL v3. Keep that in mind before passing this further.

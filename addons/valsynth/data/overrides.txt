@@ -1,0 +1,4 @@
+# Your corrections where Valhalla differs from the DSP tables. Same format as recipes.txt.
+# A line with an existing id replaces that recipe, a new id adds one, and -123 removes recipe 123.
+# id;type(1=synth,0=desynth);keyitem;wood,smith,gold,cloth,leather,bone,alch,cook;crystal,hqcrystal;ingredients;NQ,HQ1,HQ2,HQ3;quantities
+# Run /vs reload after editing.
