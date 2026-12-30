@@ -1,6 +1,6 @@
 addon.name    = 'valsynth'
 addon.author  = 'sarthax'
-addon.version = '0.25.0'
+addon.version = '0.26.0'
 addon.desc    = 'Recipe lookup, attended repeat crafting, profit, auction house batches and statistics.'
 
 require('common')
@@ -761,13 +761,57 @@ function app.confirm_trade(plan)
     return app.trader:start(plan)
 end
 
+-- The player's own files live in config, which updating the addon does not touch. Each is written once,
+-- from its template, and only read after that.
+local OVERRIDES_TEMPLATE = {
+    '# Your recipe corrections. ValSynth never changes this file and updates do not replace it.',
+    '# A line with an existing id replaces that recipe, a new id adds one, and -123 removes recipe 123.',
+    '# id;type(1=synth,0=desynth);keyitem;wood,smith,gold,cloth,leather,bone,alch,cook;crystal,hqcrystal;ingredients;NQ,HQ1,HQ2,HQ3;quantities',
+    '# Run /vs reload after editing.',
+}
+local PRICES_TEMPLATE = {
+    '# Your item price corrections. ValSynth never changes this file and updates do not replace it.',
+    '# id;stacksize;npc_sell;shop_price;shop_kind;shop_where;guild_price;ah_category',
+    '# Leave a column empty to keep the shipped value. shop_kind is f when fame changes the price, else s.',
+    '# 0 means no shop or guild sells it. Example, a shop price for item 4096: 4096;;;95;s;Where you buy it',
+    '# The "my price" boxes in the Profit tab still go over everything here. Run /vs reload after editing.',
+}
+
+local function player_file(name, template, old)
+    local path = learned_dir() .. name
+    local f = io.open(path, 'r')
+    if f then
+        f:close()
+        return read_lines(path)
+    end
+    ashita.fs.create_directory(learned_dir())
+    f = io.open(path, 'w')
+    if not f then
+        say('Could not create ' .. path)
+        return nil
+    end
+    -- Up to 0.25.0 corrections were kept inside the addon folder; carry them over.
+    local earlier = old and read_lines(old)
+    if earlier then
+        for line in earlier do f:write(line, '\n') end
+    else
+        f:write(table.concat(template, '\n'), '\n')
+    end
+    f:close()
+    return read_lines(path)
+end
+
 local function load_recipes()
     app.item_info = profit.load(read_lines(addon.path .. '/data/prices.txt'))
+    local bad = profit.override(app.item_info, player_file('prices.txt', PRICES_TEMPLATE))
+    if #bad > 0 then say(('%d line(s) in your prices.txt could not be read, first: %s'):format(#bad, bad[1])) end
+    app.price_version = app.price_version + 1
     local base = read_lines(addon.path .. '/data/recipes.txt')
     if not base then say('data/recipes.txt is missing; no recipes loaded.') end
     -- Later layers win: DSP, the Valhalla database, what synths taught us, your corrections.
     app.db = recipedb.build(base, read_lines(addon.path .. '/data/valhalla.txt'),
-        read_lines(learned_dir() .. 'learned.txt'), read_lines(addon.path .. '/data/overrides.txt'))
+        read_lines(learned_dir() .. 'learned.txt'),
+        player_file('overrides.txt', OVERRIDES_TEMPLATE, addon.path .. '/data/overrides.txt'))
     if #app.db.bad > 0 then say(('%d recipe line(s) could not be read, first: %s'):format(#app.db.bad, app.db.bad[1])) end
 end
 

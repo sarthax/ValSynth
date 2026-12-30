@@ -22,10 +22,10 @@ To load it every time, add the line  /addon load valsynth  to your Ashita
 startup script (in <Ashita>\scripts, usually default.txt).
 
 UPDATING: type /addon unload valsynth, copy the new addons\valsynth folder over
-the old one, then load it again. If you edited
-addons\valsynth\data\overrides.txt, save a copy first: copying replaces it.
-Your settings and statistics are kept in <Ashita>\config\addons\valsynth and
-are not touched.
+the old one, then load it again. Your settings, statistics, recipe corrections
+and prices are kept in <Ashita>\config\addons\valsynth and are not touched.
+If you edited addons\valsynth\data\overrides.txt, leave that file in place:
+ValSynth copies it to the config folder the next time it loads.
 
 
 2. BEFORE YOUR FIRST AUTOMATIC CRAFT
@@ -159,8 +159,9 @@ Bellhop" button if you have the Bellhop plugin loaded (not included).
 -----------------------------
 Craft an unlisted combination once from the game menu and ValSynth learns it
 when it succeeds. You can also put corrections in
-addons\valsynth\data\overrides.txt (the format is explained in the file), then
-type /vs reload.
+<Ashita>\config\addons\valsynth\overrides.txt (recipes) and prices.txt (item
+prices), which are created for you and explain their format, then type
+/vs reload.
 
 
 10. LIMITS

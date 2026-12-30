@@ -7,7 +7,7 @@ behaves, recipe data, limits).
 LAYOUT
   addons\valsynth\valsynth.lua   entry point: events, commands, wiring
   addons\valsynth\lib\           one module per concern; ui*.lua draw the tabs
-  addons\valsynth\data\          recipes and prices (generated) and overrides.txt
+  addons\valsynth\data\          recipes and prices (generated)
   tests\                         offline tests against a fake game
   tools\                         scripts that generate the data files
 

@@ -365,7 +365,7 @@ Recipes are loaded in four layers, later ones winning:
    differ from DSP. Refresh it with the command below (one request a second; pages are cached in the
    folder you name, so delete it to read the site again).
 3. `config\addons\valsynth\learned.txt`, learned from your synths and shared by all characters.
-4. `data/overrides.txt`, your corrections.
+4. `config\addons\valsynth\overrides.txt`, your corrections.
 
 ```
 python tools/fetch_valhalla.py CACHE_DIR --keyitems <dsp>/scripts/globals/keyitems.lua --sql <dsp>/sql
@@ -381,7 +381,18 @@ corrects a listed recipe that gave something else. The server says which crafts 
 the levels, so these show `?`. HQ results appear as you get them, and the server does not say which
 HQ tier it was. A recipe you learn can then be repeated from the window.
 
-Put your own corrections in `data/overrides.txt`. Success and HQ percentages
+### Your own corrections
+
+ValSynth creates two files in `config\addons\valsynth` the first time it loads. It never changes them
+afterwards, and updating the addon does not replace them. All your characters share them.
+
+- `overrides.txt`: recipes to replace, add or remove.
+- `prices.txt`: NPC, shop and guild prices that differ on your server.
+
+Each file explains its format at the top. Type `/vs reload` after editing. Corrections you had in
+`data\overrides.txt` are copied over if that file is still there.
+
+Success and HQ percentages
 are estimates from DSP's rules without gear, day, moon or facing.
 
 ## Tests

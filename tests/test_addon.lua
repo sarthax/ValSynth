@@ -795,7 +795,9 @@ local links = require('lib.links')
 check(links.title('Imperial Coffee +1', 'cup of Imperial coffee') == 'Imperial Coffee', 'HQ uses the plain page')
 check(links.title('Dst. Water', 'flask of distilled water') == 'distilled water', 'abbreviated names use the log name')
 check(links.title('Cloth of Gold', 'x') == 'Cloth of Gold', 'full names are kept')
-check(links.bgwiki("Smith's Ring") == 'https://www.bg-wiki.com/index.php?search=Smith%27s+Ring&go=Go', 'encoded')
+check(links.bgwiki("Smith's Ring") == 'https://www.bg-wiki.com/ffxi/Smith%27s_Ring', 'encoded')
+check(links.bgwiki('distilled water') == 'https://www.bg-wiki.com/ffxi/Distilled_Water', 'log names are capitalised')
+check(links.bgwiki('Cloth of Gold') == 'https://www.bg-wiki.com/ffxi/Cloth_of_Gold', 'joining words stay lower case')
 check(links.synth(1687) == 'https://db.valhalla.group/synth_display.php?id=1687', 'Valhalla synth page')
 
 -- food, support and ingredient loss
@@ -1079,6 +1081,30 @@ do
     frame()
     vs_ui.draw = draw
 end
+
+-- the player's own files in config
+local config = scratch .. '/config\\addons\\valsynth\\'
+local function slurp(path) local f = io.open(path, 'r') if not f then return nil end local t = f:read('*a') f:close() return t end
+local function spit(path, text) local f = assert(io.open(path, 'w')) f:write(text) f:close() end
+local function feed(list) local i = 0 return function () i = i + 1 return list[i] end end
+check(slurp(config .. 'overrides.txt'):match('^# Your recipe') and slurp(config .. 'prices.txt'):match('^# Your item'),
+    'player files are written on first load')
+do
+    local P = require('lib.profit')
+    local items = P.load(feed({ '4096;12;3;0;;;0;35' }))
+    local bad = P.override(items, feed({ '# note', '', '4096;;;95;s;My shop', '9999;;7', 'junk', '4096;x' }))
+    check(items[4096].shop == 95 and items[4096].where == 'My shop' and items[4096].sell == 3
+        and items[4096].stack == 12, 'a price override keeps the columns left empty')
+    check(items[9999].sell == 7 and items[9999].stack == 1 and #bad == 2, 'a new item, and bad lines reported')
+    spit(config .. 'prices.txt', '4096;;;95;s;My shop\n')
+    spit(config .. 'overrides.txt', '999001;1;0;5,0,0,0,0,0,0,0;4096,4238;10;20,20,20,20;1,1,1,1\n')
+    H.events.command({ command = '/vs reload' })
+    check(app_table.db.by_id[999001] and app_table.item_info[4096].shop == 95, 'reload reads the player files')
+    check(slurp(config .. 'prices.txt') == '4096;;;95;s;My shop\n', 'and leaves them as written')
+    os.remove(config .. 'prices.txt') os.remove(config .. 'overrides.txt')
+    H.events.command({ command = '/vs reload' })
+end
+
 local t = app_table.trader
 sent0 = #H.sent
 local plan = trade.plan_buy(640, 'ore', false, 2, 100, 180)

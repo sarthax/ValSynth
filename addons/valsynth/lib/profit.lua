@@ -22,6 +22,39 @@ function M.load(lines)
     return data
 end
 
+-- Lay the player's own item data over the shipped table. Same columns as data/prices.txt; an empty or
+-- missing column keeps the shipped value. Returns the lines that could not be read.
+function M.override(data, lines)
+    local bad = {}
+    if not lines then return bad end
+    local keys = { 'stack', 'sell', 'shop', 'fame', 'where', 'guild', 'ah' }
+    for line in lines do
+        line = line:gsub('^\239\187\191', ''):gsub('%s+$', '')
+        if line ~= '' and line:sub(1, 1) ~= '#' then
+            local cols = {}
+            for col in (line .. ';'):gmatch('([^;]*);') do cols[#cols + 1] = col:match('^%s*(.-)%s*$') end
+            local id, set, ok = cols[1]:match('^%d+$') and tonumber(cols[1]), {}, #cols > 1 and #cols <= 8
+            for i, key in ipairs(keys) do
+                local v = cols[i + 1]
+                if v and v ~= '' then
+                    if key == 'fame' then set.fame = v == 'f'
+                    elseif key == 'where' then set.where = v
+                    elseif v:match('^%d+$') then set[key] = tonumber(v)
+                    else ok = false end
+                end
+            end
+            if id and ok then
+                local item = data[id] or { stack = 1, sell = 0, shop = 0, fame = false, where = '', guild = 0, ah = 0 }
+                for key, v in pairs(set) do item[key] = v end
+                data[id] = item
+            else
+                bad[#bad + 1] = line
+            end
+        end
+    end
+    return bad
+end
+
 -- What one costs you and where from: 'yours', 'cluster', 'NPC', 'guild', 'AH', 'AH cluster' or 'owned'.
 -- nil when there is no price for it. An AH price also returns what it was worked out from.
 function M.buy(data, prices, id, market, need)
