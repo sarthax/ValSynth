@@ -59,7 +59,7 @@ Copy `addons/valsynth` into your Ashita `addons` folder, then in game:
 | `/vs price <item name> <gil>` | Your own price for an item (buying and selling); 0 removes it |
 | `/vs check` | Say whether the packet check byte matches your client |
 | `/vs icons [item id]` | Say how far loading an item icon gets |
-| `/vs reload` | Reload the recipe files |
+| `/vs reload` | Reload the recipe and price files |
 
 Before the first automatic craft, start one synth from the game menu. ValSynth compares the check byte
 it would have sent with the one your client sent, and refuses to craft if they differ.

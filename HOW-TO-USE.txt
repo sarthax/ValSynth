@@ -1,4 +1,4 @@
-ValSynth 0.25.0 - crafting addon for Ashita v4 (written for the Valhalla server)
+ValSynth 0.26.0 - crafting addon for Ashita v4 (written for the Valhalla server)
 ===============================================================================
 
 Recipe lookup, repeat crafting while you watch, chain synths, odds, skill-up
@@ -149,7 +149,7 @@ cheap single item.
 /vs rings restore on|off             put your own gear back afterwards
 /vs gear on|off                      wear your best crafting skill gear
 /vs price <item name> <gil>          your own price for an item; 0 removes it
-/vs reload                           reload the recipe files
+/vs reload                           reload the recipe and price files
 
 Materials in Satchel, Sack or Case can be fetched with the "Fetch ... with
 Bellhop" button if you have the Bellhop plugin loaded (not included).
